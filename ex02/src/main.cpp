@@ -6,118 +6,133 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/18 12:22:35 by nluchini          #+#    #+#             */
-/*   Updated: 2025/12/10 20:31:26 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/12/11 15:41:17 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <string>
-#include "../includes/iter.h"
+#include "../includes/Array.h"
 
-// ===== Functions required by the subject =====
-
-void int_test(int &value)
+template <typename T>
+void printArray(const Array<T>& arr, const std::string& name)
 {
-    value *= 2;
+    std::cout << name << " (size=" << arr.size() << "): ";
+    for (std::size_t i = 0; i < arr.size(); ++i)
+        std::cout << arr[i] << " ";
+    std::cout << std::endl;
 }
 
-void long_test(long &value)
+static void test_int_array()
 {
-    std::cout << "[long: " << value << "] ";
+    std::cout << "===== int Array tests =====" << std::endl;
+
+    Array<int> a(5);
+    for (std::size_t i = 0; i < a.size(); ++i)
+        a[i] = static_cast<int>(i * 10);
+
+    printArray(a, "a");
+
+    Array<int> b(a);
+    b[0] = 999;
+    printArray(a, "a after modifying b");
+    printArray(b, "b (copy of a)");
+
+    Array<int> c;
+    c = a;
+    c[1] = 777;
+    printArray(a, "a after modifying c");
+    printArray(c, "c (assigned from a)");
+
+    try
+    {
+        std::cout << "Trying a[5] (out of bounds)..." << std::endl;
+        a[5] = 42;
+    }
+    catch (const std::exception& e)
+    {
+        std::cout << "Caught exception: " << e.what() << std::endl;
+    }
+
+    std::cout << std::endl;
 }
 
-void const_long_test(const long &value)
+static void test_double_array()
 {
-    std::cout << "[Const long: " << value << "] ";
+    std::cout << "===== double Array tests =====" << std::endl;
+
+    Array<double> d(3);
+    for (std::size_t i = 0; i < d.size(); ++i)
+        d[i] = 0.5 * static_cast<double>(i);
+
+    printArray(d, "d");
+
+    Array<double> e(d);
+    e[2] = 42.42;
+    printArray(d, "d after modifying e");
+    printArray(e, "e (copy of d)");
+
+    std::cout << std::endl;
 }
 
-void double_test(double &value)
+static void test_string_array()
 {
-    value += 0.5;
+    std::cout << "===== std::string Array tests =====" << std::endl;
+
+    Array<std::string> s(3);
+    s[0] = "hello";
+    s[1] = "array";
+    s[2] = "template";
+
+    printArray(s, "s");
+
+    Array<std::string> t(s);
+    t[1] = "world";
+    printArray(s, "s after modifying t");
+    printArray(t, "t (copy of s)");
+
+    std::cout << std::endl;
 }
 
-void string_test(std::string &value)
+static void test_default_ctor_and_const()
 {
-    value = "[" + value + "]";
+    std::cout << "===== default ctor & const Array tests =====" << std::endl;
+
+    Array<int> empty;
+    std::cout << "empty.size() = " << empty.size() << std::endl;
+
+    Array<int> base(4);
+    for (std::size_t i = 0; i < base.size(); ++i)
+        base[i] = static_cast<int>(i + 1);
+
+    const Array<int> constBase(base);
+    printArray(constBase, "constBase");
+
+    int x = constBase[0];
+    std::cout << "constBase[0] = " << x << std::endl;
+
+    // Writing to constBase[0] would NOT compile 
+    // constBase[0] = 10;
+
+    try
+    {
+        std::cout << "Trying constBase[10] (out of bounds)..." << std::endl;
+        int y = constBase[10]; // should throw
+        (void)y;
+    }
+    catch (const std::exception& e)
+    {
+        std::cout << "Caught exception: " << e.what() << std::endl;
+    }
+
+    std::cout << std::endl;
 }
 
 int main()
 {
-    // ===== int tests =====
-    {
-        int arr[] = {1, 2, 3, 4, 5};
-        std::size_t const len = sizeof(arr) / sizeof(arr[0]);
-
-        std::cout << "int array before int_test: ";
-        ::iter(arr, len, print_element<int>);
-        std::cout << std::endl;
-
-        ::iter(arr, len, int_test);
-
-        std::cout << "int array after int_test:  ";
-        ::iter(arr, len, print_element<int>);
-        std::cout << std::endl << std::endl;
-    }
-
-    // ===== long tests (const array, const-ref function) =====
-    {
-        long arr[] = {10L, 20L, 30L, 40L};
-        std::size_t const len = sizeof(arr) / sizeof(arr[0]);
-
-        std::cout << "long array with print_element: ";
-        ::iter(arr, len, print_element<long>);
-        std::cout << std::endl;
-		
-        std::cout << "long array with long_test:     ";
-        ::iter(arr, len, long_test);
-        std::cout << std::endl << std::endl;
-    }
-
-	// ===== const long tests (const array, const-ref function) =====
-    {
-        const long arr[] = {-10L, -20L, -30L, -40L};
-        std::size_t const len = sizeof(arr) / sizeof(arr[0]);
-
-        std::cout << "long const array with print_element: ";
-        ::iter(arr, len, print_element<const long>);
-        std::cout << std::endl;
-
-        std::cout << "long const array with long_test:     ";
-        ::iter(arr, len, const_long_test);
-        std::cout << std::endl << std::endl;
-    }
-	
-    // ===== double tests =====
-    {
-        double arr[] = {0.0, 1.1, 2.2, 3.3};
-        std::size_t const len = sizeof(arr) / sizeof(arr[0]);
-
-        std::cout << "double array before double_test: ";
-        ::iter(arr, len, print_element<double>);
-        std::cout << std::endl;
-
-        ::iter(arr, len, double_test);
-
-        std::cout << "double array after double_test:  ";
-        ::iter(arr, len, print_element<double>);
-        std::cout << std::endl << std::endl;
-    }
-
-    // ===== std::string tests =====
-    {
-        std::string arr[] = {"hello", "world", "iter", "template"};
-        std::size_t const len = sizeof(arr) / sizeof(arr[0]);
-
-        std::cout << "string array before string_test: ";
-        ::iter(arr, len, print_element<std::string>);
-        std::cout << std::endl;
-
-        ::iter(arr, len, string_test);
-
-        std::cout << "string array after string_test:  ";
-        ::iter(arr, len, print_element<std::string>);
-        std::cout << std::endl << std::endl;
-    }
-
+    test_int_array();
+    test_double_array();
+    test_string_array();
+    test_default_ctor_and_const();
     return 0;
 }

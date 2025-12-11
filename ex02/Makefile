@@ -1,4 +1,4 @@
-NAME = iter
+NAME = array
 
 SRC_FOLDER = src
 OBJ_FOLDER = out

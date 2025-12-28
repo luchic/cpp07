@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 20:02:19 by nluchini          #+#    #+#             */
-/*   Updated: 2025/12/10 20:16:15 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/12/28 13:54:38 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,17 +22,15 @@ void swap(T &a, T &b)
 }
 
 template <typename T>
-T &min(const T &a, const T &b)
+const T&min(const T&a, const T&b)
 {
-	return const_cast<T &>(a < b ? a : b);
+	return (a < b ? a : b);
 }
 
 template <typename T>
-T &max(const T &a, const T &b)
+const T&max(const T&a, const T&b)
 {
-	return const_cast<T &>(a > b ? a : b);
+	return (a > b ? a : b);
 }
-
-
 
 #endif

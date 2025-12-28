@@ -6,7 +6,7 @@
 /*   By: nluchini <nluchini@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/10 21:23:11 by nluchini          #+#    #+#             */
-/*   Updated: 2025/12/11 15:40:07 by nluchini         ###   ########.fr       */
+/*   Updated: 2025/12/28 13:55:55 by nluchini         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@ class Array
 {
 private:
 	std::size_t _capasity;
-    std::size_t _size;
-    T*          _array;
+	std::size_t _size;
+	T*			_array;
 
 public:
     Array()
@@ -44,8 +44,8 @@ public:
 		for (std::size_t i = 0; i < _size; i++)
 			_array[i] = other._array[i];
 	}
-	
-    Array& operator=(const Array& other)
+
+	Array& operator=(const Array& other)
 	{
 		if (this != &other)
 		{
@@ -59,7 +59,7 @@ public:
 		return *this;
 	}
 
-    ~Array()
+	~Array()
 	{
 		delete[] _array;
 	}
@@ -81,7 +81,7 @@ public:
 		return _array[index];
 	}
 
-    const T& operator[](std::size_t index) const
+	const T& operator[](std::size_t index) const
 	{
 		if (index >= _capasity)
 			throw std::out_of_range("Index out of bounds");
